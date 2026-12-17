@@ -1,20 +1,20 @@
 import { useState } from 'react';
-import { CodeXml, Cloud, BrainCircuit, Database, Radio, ScanSearch, Sparkles, GitPullRequest } from 'lucide-react';
+import { CodeXml, Cloud, BrainCircuit, Database, Activity, ScanSearch, Sparkles, GitPullRequest } from 'lucide-react';
 import { BRAND_LOGO_URL } from '@/lib/brand';
 import './SecurityLandscape.css';
 const areas = [
- {name:'Applications',title:'Application security',subtitle:'Detection & auto-fix',icon:CodeXml,description:'Find code risks, review auto-generated fixes, and bring security into pull requests and your IDE.'},
- {name:'Cloud',title:'Cloud security',subtitle:'Exposure & posture',icon:Cloud,description:'Investigate cloud misconfigurations and exposure paths.'},
- {name:'AI',title:'AI security',subtitle:'Models & agents',icon:BrainCircuit,description:'Discover AI models and agents, then examine their risks.'},
- {name:'Data',title:'Data security',subtitle:'Discovery & classification',icon:Database,description:'Discover sensitive data and understand its exposure.'},
- {name:'APIs',title:'API security',subtitle:'Requests & responses',icon:Radio,description:'Inspect API traffic and investigate risky endpoints.'},
+ {name:'Applications',title:'Application security',subtitle:'Detection & auto-fix',icon:CodeXml,description:'Find code, dependency, secret, IaC, and mobile risks, review auto-generated fixes, and enforce PR gates & IDE checks.'},
+ {name:'Cloud',title:'Cloud security',subtitle:'Exposure & posture',icon:Cloud,description:'Monitor AWS, Azure, GCP & OCI posture, container & VM vulnerabilities, CIEM identities, and attack paths.'},
+ {name:'AI',title:'AI security',subtitle:'Models, agents & MCP',icon:BrainCircuit,description:'Discover AI models, shadow AI, agents, and MCP servers, then govern exposure, guardrails, and AI-BOMs.'},
+ {name:'Data',title:'Data security',subtitle:'Zero-exfiltration DSPM',icon:Database,description:'Classify sensitive PII, PHI, PCI, and secrets inside your cloud account and map effective access and anomalies.'},
+ {name:'Runtime',title:'Runtime security',subtitle:'Observe-only eBPF',icon:Activity,description:'Monitor Kubernetes clusters and Linux hosts out-of-band for reverse shells, crypto-mining, container escape, and egress drift.'},
 ];
 const scenes = [
  <div className="code-scene"><span>Auto-fix · proposed diff</span><b className="risk-line">− "secret"</b><b className="fix-line">+ process.env.JWT_SECRET</b><em>Review before merging</em></div>,
  <div className="cloud-scene"><span className="exposure">Internet</span><i>↓</i><span>Workload</span><i>↓</i><span className="exposure">Data store</span><em>Illustrative exposure path</em></div>,
  <div className="ai-scene"><span>Model</span><div>╲ &nbsp; │ &nbsp; ╱</div><strong>AI inventory</strong><div>╱ &nbsp; │ &nbsp; ╲</div><span>Agents · MCP</span><em>Discover AI usage</em></div>,
- <div className="data-scene"><div className="data-stack">▱ &nbsp; ▱ &nbsp; ▱</div><i>↓ discover & classify</i><span>Sensitive data</span><span>Exposure context</span><em>Understand data risk</em></div>,
- <div className="api-scene"><span>GET /api/records</span><div className="request-inspection"><span>Request</span><b>↓ inspect ↓</b><span>Response</span></div><span className="api-response">Sensitive data over HTTP</span><em>Review endpoint evidence</em></div>,
+ <div className="data-scene"><div className="data-stack">▱ &nbsp; ▱ &nbsp; ▱</div><i>↓ discover &amp; classify</i><span>Sensitive data</span><span>Exposure context</span><em>Zero-exfiltration DSPM</em></div>,
+ <div className="api-scene"><span>K8s &amp; Linux · CO-RE eBPF</span><div className="request-inspection"><span>Process</span><b>· Network ·</b><span>File</span></div><span className="api-response">Live threat &amp; runtime drift</span><em>Observe-only kernel telemetry</em></div>,
 ];
 export default function SecurityLandscape(){
  const [selected,setSelected]=useState(0);

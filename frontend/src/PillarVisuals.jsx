@@ -7,7 +7,7 @@ import {
   GitPullRequest,
   ShieldCheck,
   Sparkles,
-  Braces,
+  Activity,
   KeyRound,
   Server,
   Cpu,
@@ -137,7 +137,7 @@ function Application({ moving }) {
         className="pv-fix-surface"
       />
       <text x="579" y="219" className="pv-diff-before">
-        âˆ’ hardcoded value
+        − hardcoded value
       </text>
       <text x="579" y="254" className="pv-diff-after">
         + environment variable
@@ -222,7 +222,7 @@ function CloudExposure({ moving }) {
       </text>
       <circle cx="281" cy="374" r="4" fill="#cf978d" />
       <text x="295" y="378" className="pv-note">
-        Illustrative exposure path â€” review evidence and permissions
+        Illustrative exposure path — review evidence and permissions
       </text>
     </>
   );
@@ -261,13 +261,13 @@ function AiDiscovery({ moving }) {
         AI inventory
       </text>
       <text x="412" y="239" textAnchor="middle" className="pv-core-note">
-        Models Â· Agents Â· MCP
+        Models · Agents · MCP
       </text>
       <text x="412" y="29" textAnchor="middle" className="pv-kicker">
         DISCOVER YOUR AI ESTATE
       </text>
       <text x="412" y="385" textAnchor="middle" className="pv-note">
-        Provenance Â· Exposure Â· AI-BOM Â· Governance review
+        Provenance · Exposure · AI-BOM · Governance review
       </text>
     </>
   );
@@ -303,7 +303,7 @@ function DataClassification({ moving }) {
         Data sources
       </text>
       <text x="133" y="354" textAnchor="middle" className="pv-note">
-        Stores Â· Schemas Â· Repositories
+        Stores · Schemas · Repositories
       </text>
       <Wire d="M 213 207 L 320 207" moving={moving} />
       <rect
@@ -360,24 +360,24 @@ function DataClassification({ moving }) {
     </>
   );
 }
-function ApiJourney({ moving }) {
+function RuntimeSensor({ moving }) {
   return (
     <>
       <Node
         x={35}
         y={143}
         width={156}
-        title="Client"
-        note="Observed API traffic"
-        icon={Globe2}
+        title="K8s & Linux"
+        note="Running workloads"
+        icon={Server}
       />
       <Node
         x={632}
         y={143}
         width={156}
-        title="API service"
-        note="Endpoint context"
-        icon={Server}
+        title="Runtime Map"
+        note="Live threats & drift"
+        icon={ShieldCheck}
         tone="green"
       />
       <Wire
@@ -391,15 +391,15 @@ function ApiJourney({ moving }) {
         delay={2}
       />
       <rect
-        x="285"
+        x="266"
         y="48"
-        width="265"
+        width="304"
         height="40"
         rx="12"
         className="pv-request-pill"
       />
       <text x="418" y="73" textAnchor="middle" className="pv-label">
-        Request â†’ /api/v1/integrations
+        CO-RE eBPF · Out-of-band telemetry
       </text>
       <rect
         x="289"
@@ -409,27 +409,27 @@ function ApiJourney({ moving }) {
         rx="18"
         className="pv-inspection"
       />
-      <Braces x="310" y="158" width="24" height="24" />
+      <Activity x="310" y="158" width="24" height="24" />
       <text x="350" y="176" className="pv-label">
-        HTSOne API analysis
+        HTSOne eBPF Sensor
       </text>
       <text x="309" y="213" className="pv-note">
-        Endpoint Â· Data Â· Transport
+        Process · Network · File · SBOM
       </text>
       <path d="M 418 247 L 418 313" className="pv-context-line" />
       <rect
-        x="266"
+        x="248"
         y="312"
-        width="304"
+        width="340"
         height="42"
         rx="12"
         className="pv-response-pill"
       />
       <text x="418" y="338" textAnchor="middle" className="pv-small">
-        â† Response: sensitive data over HTTP
+        Alert: reverse shell / SA token read detected
       </text>
       <text x="418" y="389" textAnchor="middle" className="pv-note">
-        Connect findings to the request that exposed them.
+        Observe-only kernel visibility — zero inline traffic impact.
       </text>
     </>
   );
@@ -439,14 +439,14 @@ const visuals = [
   CloudExposure,
   AiDiscovery,
   DataClassification,
-  ApiJourney,
+  RuntimeSensor,
 ];
 const labels = [
   "Application fix sequence",
   "Cloud exposure path",
   "AI discovery constellation",
   "Data classification flow",
-  "API request and response journey",
+  "Observe-only eBPF runtime telemetry",
 ];
 export default function PillarVisual({ area, active }) {
   const Visual = visuals[area];
@@ -473,9 +473,9 @@ export default function PillarVisual({ area, active }) {
       </div>
       <figcaption>
         <span>Illustrated capability flow</span>
-        <span className="pillar-scroll-hint">Scroll to explore â†’</span>
+        <span className="pillar-scroll-hint">Scroll to explore →</span>
         <span className="pillar-desktop-note">
-          Discovery Â· Evidence Â· Action
+          Discovery · Evidence · Action
         </span>
       </figcaption>
     </figure>
