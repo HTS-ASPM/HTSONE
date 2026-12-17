@@ -1,39 +1,45 @@
-// Product answers grounded in the supplied demo and available UI controls.
+// Product answers grounded in the live HTSOne platform capabilities.
 export const productFaqs = [
   {
     id: 1,
-    question: "How does HTSOne find vulnerabilities?",
+    question: "How does HTSOne find vulnerabilities across my stack?",
     answer:
-      "HTSOne uses its own scanning engines across application security (ASPM), cloud security (CSPM), AI Security, data security (DSPM), and API Security. Investigate findings with source and asset context, use AI insights during triage, and prepare supported fixes or tickets from the platform.",
+      "HTSOne runs purpose-built scanning engines across Application Security (ASPM — SAST, SCA, Secrets, IaC, CBOM, Supply Chain, Code PII & Mobile), Multi-Cloud Security (CSPM across AWS, Azure, GCP & OCI, Kubernetes, Container & VM Scanning, CIEM), AI Security (AI-SPM), Zero-Exfiltration Data Security (DSPM), Observe-Only eBPF Runtime Security, and Developer Endpoint Security.",
   },
   {
     id: 2,
-    question: "How does AI help with triage?",
+    question: "How does AI help with triage without hiding real issues?",
     answer:
-      "AI insights add context to findings, help identify potential false positives, and provide fix recommendations. Your team can review the evidence, update finding status, and decide what needs action.",
+      "AI auto-triage traces source-to-sink data flow and local code context to filter false positives, using second-pass confirmation before dismissing any finding and never auto-dismissing secrets. Teams can inspect workspace triage accuracy, supply admin-approved Triage Notes, dispute any verdict, and query their posture with EFY AI.",
   },
   {
     id: 3,
-    question: "How do automatic fixes work?",
+    question: "How do automatic fixes and PR security gates work?",
     answer:
-      "Tinker provides configurable dependency and container autofix settings. It can prepare update pull requests for review. Individual findings also expose available autofix and ticket actions; support depends on the finding and configured workflow.",
+      "Tinker generates reviewable pull requests for SAST code fixes, direct and transitive SCA dependency upgrades (with lockfile updates), IaC fixes, and Dockerfile base-image updates. Diff-aware PR Security Gates block only newly introduced risks and support audited /efy exception review requests directly in pull request comments.",
   },
   {
     id: 4,
-    question: "Which package ecosystems are supported?",
+    question: "Which package ecosystems and clouds are supported?",
     answer:
-      "The dependency workflow covers npm, PyPI, Maven, Gradle, Go, Cargo, RubyGems, NuGet, and Composer. Tinker includes settings for severity, version strategy, and handling transitive dependencies.",
+      "SCA and SBOM workflows cover npm/yarn/pnpm, PyPI/poetry/uv, Maven, Gradle, Go, Cargo, RubyGems, NuGet, Composer/Packagist, Conan, Pub, Hex, and Swift — with CISA KEV, FIRST EPSS, and reachability prioritization. Cloud Security supports AWS (single account & Organizations StackSets), Microsoft Azure, Google Cloud (keyless WIF), and Oracle Cloud (OCI).",
   },
   {
     id: 5,
-    question: "Can I connect my existing development workflow?",
+    question: "How does HTSOne protect our source code and sensitive cloud data?",
     answer:
-      "HTSOne includes GitHub and GitLab connections, pull request security gates, Jira ticketing, and AWS EventBridge integration. Configure the integrations and policies your team needs.",
+      "Code scans run in ephemeral two-stage read-only containers where scanners never hold Git credentials or database access. DSPM uses signed in-account workers so raw PII, PHI, PCI, and secrets never leave your cloud account — only metadata and masked exemplars (max 4 characters) return. IDE plugins scan 100% locally on developer machines.",
   },
   {
     id: 6,
+    question: "Can I connect my existing Git, ticketing, and alerting tools?",
+    answer:
+      "Yes. HTSOne integrates natively with GitHub (App & OAuth), GitLab (Cloud & Self-Managed / On-Prem via PAT or Cloud OAuth), and Azure DevOps (Cloud & Server), plus Slack, Microsoft Teams, Email/Custom SMTP, Jira (Cloud & Server/DC), PagerDuty, Splunk HEC, and custom webhooks — all governed by module-scoped RBAC and 2FA/SSO.",
+  },
+  {
+    id: 7,
     question: "What happens when a private repository becomes public?",
     answer:
-      "Exposure Management tracks visibility events alongside fork and clone activity. Auto-revert can be configured for eligible repositories, with exceptions and review controls. Repository provider restrictions still apply, including restrictions on making public forks private.",
+      "Exposure Management tracks visibility events alongside public forks and 14-day clone traffic. Auto-revert can be configured for eligible repositories with exception lists and approval workflows (subject to provider rules such as GitHub's restriction on reverting public forks).",
   },
 ];

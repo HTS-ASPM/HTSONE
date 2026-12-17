@@ -7,7 +7,7 @@ import {
   Cloud,
   Sparkles,
   Database,
-  Braces,
+  Activity,
   GitPullRequest,
   Laptop,
 } from "lucide-react";
@@ -17,8 +17,8 @@ import PillarVisual from "./PillarVisuals";
 import SecurityLandscape from "./SecurityLandscape";
 import EndpointLanding from "./EndpointLanding";
 
-const icons = [Code2, Cloud, Sparkles, Database, Braces, Laptop];
-const shortNames = ["Applications", "Cloud", "AI", "Data", "APIs", "Endpoints"];
+const icons = [Code2, Cloud, Sparkles, Database, Activity, Laptop];
+const shortNames = ["Applications", "Cloud", "AI", "Data", "Runtime", "Endpoints"];
 
 export function NativeHeroVisual() {
   return (
@@ -60,65 +60,65 @@ const productAreas = [
     name: "Application Security",
     category: "ASPM",
     description:
-      "Bring native scanning, application posture, and AI-assisted triage into one place. Review coverage, investigate prioritized findings, and move supported fixes into your development workflow.",
+      "Bring isolated code scanning, supply-chain security, and AI-assisted triage into one workspace. Review coverage, gate pull requests on newly introduced risks, and open reviewable fix PRs.",
     benefits: [
-      "See application risks, scan coverage, and priority actions.",
-      "Review AI insights and prepare supported fixes or tickets.",
+      "SAST (1,780+ rules incl. AI & MCP), SCA with reachability, Secrets with liveness, IaC, CBOM & Mobile.",
+      "Diff-aware PR security gates, /efy exception workflows, AI auto-triage, and Tinker fix PRs.",
     ],
     technical:
-      "Application Security Posture Management (ASPM) with built-in code, dependency, secrets, container, infrastructure, dynamic application, and mobile scanning. Includes SAST, SCA, DAST, SBOM, CryptoBOM, correlation, AI-assisted triage, and configurable dependency/container update proposals. Repository exposure tracking and eligible auto-revert are also available.",
+      "Application Security Posture Management (ASPM) running in ephemeral two-stage read-only scan isolation: OpenGrep SAST across 31 languages (with intra-file taint and AI/MCP rules), OSV + Trivy SCA with call-graph & import reachability, CISA KEV/EPSS enrichment, Syft CycloneDX SBOM & SPDX licenses, Supply Chain & malicious-package detection, Kingfisher secrets with liveness verification, KICS IaC & Dockerfile base-image tracking, CBOM & post-quantum cryptography readiness, code-level PII classification, Mobile Security (APK/AAB/XAPK/IPA), and Repository Exposure Management.",
   },
   {
     id: "cloud-security",
     name: "Cloud Security",
     category: "CSPM",
     description:
-      "Review the posture of your cloud assets, investigate misconfigurations, and explore connected attack paths. Bring IAM, Kubernetes, and compliance context into your investigation.",
+      "Continuously monitor AWS, Microsoft Azure, Google Cloud, and Oracle Cloud with 1,800+ Rego checks, graph-proven attack paths, Kubernetes security, container & VM scanning, and CIEM.",
     benefits: [
-      "Understand asset exposure and the findings behind it.",
-      "Review identity permissions, attack paths, and compliance posture.",
+      "Prioritize toxic combinations, internet-to-crown-jewel attack paths, and leaked-and-live cloud keys.",
+      "Track 30+ compliance frameworks (CIS, SOC 2, ISO 27001, PCI-DSS, HIPAA, NIST, DPDP, GDPR) with honest evidence states.",
     ],
     technical:
-      "Cloud Security Posture Management (CSPM): cloud asset inventory, misconfigurations, IAM analysis, Kubernetes security, compliance posture, and attack path analysis. Coverage depends on your connected accounts and available scan data.",
+      "Multi-cloud CSPM across AWS (single account & AWS Organizations StackSets), Microsoft Azure (multi-subscription & Entra ID), GCP (keyless Workload Identity Federation), and OCI: 247 asset types, 1,812 OPA Rego posture checks, Kubernetes (EKS/AKS/GKE/OKE) posture & Admission Guardrails, SBOM-first container image & agentless EBS VM scanning, CIEM privilege-escalation graphs & Non-Human Identities (NHI), CloudTrail & GuardDuty threat detection, and guided CLI/Terraform remediation.",
   },
   {
     id: "ai-security",
     name: "AI Security",
     category: "AI-SPM",
     description:
-      "Track AI security posture and changes across discovered components. Explore AI inventory, agents, and MCP, with discovery coverage and an AI bill of materials to support your review.",
+      "Discover and govern every AI model, agent, MCP server, and vector store across source code, cloud platforms, and runtime — separating shadow AI and external exposure from sanctioned workloads.",
     benefits: [
-      "Review AI posture, changes, and discovery coverage.",
-      "Investigate AI components, agents, MCP, and AI-BOM.",
+      "Full AI inventory across AWS Bedrock, SageMaker, Azure OpenAI & Foundry, GCP Vertex AI, and code.",
+      "Detect shadow AI, MCP tool drift & rug-pulls, prompt-injection risks, pickle RCE, and generate CycloneDX AI-BOMs.",
     ],
     technical:
-      "AI Security Posture Management (AI-SPM), AI inventory, risk overview, discovery coverage, agents and MCP visibility, and AI-BOM. Inventory and posture reflect the discovery data available to HTSOne.",
+      "AI Security Posture Management (AI-SPM) across code (287 service patterns & artifacts), cloud (Bedrock, AgentCore, SageMaker, Azure OpenAI/Foundry/ML, Vertex AI + 44 cloud AI Rego checks), runtime telemetry, and DSPM data linkage. Includes external exposure probing, MCP stdio runtime allowlisting, AI guardrails validation, sanctioning & timed exception workflows, and mappings to OWASP LLM Top 10 2025, NIST AI RMF 1.0, ISO/IEC 42001, and EU AI Act.",
   },
   {
     id: "data-security",
     name: "Data Security",
     category: "DSPM",
     description:
-      "Discover data stores and review how sensitive data is classified. Connect classification evidence with public access, encryption, and scan coverage to see where investigation is needed.",
+      "Discover managed and shadow cloud data stores and classify PII, PHI, PCI, India DPDP, and secrets with a zero-exfiltration architecture — raw customer data never leaves your cloud account.",
     benefits: [
-      "Review sensitive, public, and unencrypted data-store findings.",
-      "Inspect classification evidence, data flows, and framework mappings.",
+      "34 built-in value detectors (≥95% precision), custom RE2 classifiers, and secrets inside S3, Terraform state & EC2 disks.",
+      "Effective Read/Write/Admin access maps (SCPs, RCPs & in-DB grants), behavioral anomaly alerts, lineage & residency.",
     ],
     technical:
-      "Data Security Posture Management (DSPM) includes cloud data-store inventory, sensitivity classification, public/encryption posture, schema evidence and scan coverage. Repository data classification adds sensitive data locations, flows, risks, and framework mappings. Evidence and supported scanning depth vary by data source and permissions.",
+      "Zero-exfiltration Data Security Posture Management (DSPM) using signed in-account workers and opt-in VPC database workers (PostgreSQL, MySQL/MariaDB, MongoDB, Redis). Covers S3, RDS/Aurora, DynamoDB, Redshift, EFS, OpenSearch, EBS/RDS snapshots, shadow K8s/EC2/ECS databases, Azure & GCP stores, 10-factor explained risk scoring, 37 DSPM rules, compliance packs (GDPR, PCI DSS v4.0.1, HIPAA, India DPDP Act 2023), DPIA exports, and guided Console/CLI/Terraform remediation.",
   },
   {
-    id: "api-security",
-    name: "API Security",
-    category: "API SECURITY",
+    id: "runtime-security",
+    name: "Runtime Security",
+    category: "RUNTIME EDR",
     description:
-      "Discover APIs from observed traffic and investigate endpoint risk with request, response, and sensitive-data context. Review inventory, runtime relationships, and security findings in a dedicated workspace.",
+      "Deploy one lightweight, observe-only CO-RE eBPF sensor across Kubernetes clusters and Linux hosts to detect live threats, container drift, and unexpected egress without impacting production traffic.",
     benefits: [
-      "Explore endpoint inventory, traffic, and runtime relationships.",
-      "Prioritize endpoint findings with exposure and data context.",
+      "Real-time detection for crypto-mining, reverse shells, credential theft, C2 beaconing, and container escape.",
+      "Interactive Runtime Map connecting cloud ingress exposure with live workload egress, SBOMs, and packages-in-use.",
     ],
     technical:
-      "API inventory/catalog, traffic and events, runtime map, risky endpoints, misconfigurations, and security assessment findings. Runtime visibility reflects observed traffic in the selected time window.",
+      "Multi-arch (amd64 & arm64) Go + CO-RE eBPF sensor for Kubernetes (DaemonSet + unprivileged Cluster Reader + SBOM & Packages-in-Use collectors + optional Admission Webhook) and standalone Linux hosts (systemd + SHA-256 verified packages). Strictly out-of-band and observe-only; feeds live threat detections, container execution baseline drift, K8s topology maps, and optional metadata-only Shadow AI & MCP telemetry.",
   },
   {
     // Rendered by EndpointLanding, which owns this area's copy, console
@@ -134,21 +134,21 @@ const featureTitles = [
   "Get to the evidence behind the exposure.",
   "Bring your AI estate into view.",
   "Connect sensitive data to its exposure.",
-  "See the risk in a real request.",
+  "See live threats without touching traffic.",
 ];
 const featureEyebrows = [
   "FIND IT. UNDERSTAND IT. FIX IT.",
   "EXPOSURE WITH CONTEXT",
   "VISIBILITY BEYOND THE MODEL",
-  "SENSITIVITY MEETS EXPOSURE",
-  "FROM TRAFFIC TO FINDINGS",
+  "ZERO-EXFILTRATION DATA SECURITY",
+  "OBSERVE-ONLY EBPF RUNTIME",
 ];
 const featureCaptions = [
   "From application assets to a reviewable next step.",
   "The finding. The exposure. The evidence.",
-  "See where an AI component was discovered.",
-  "Follow the questions that matter.",
-  "Understand what an endpoint puts at risk.",
+  "See where every AI component was discovered.",
+  "Zero-exfiltration classification with access context.",
+  "Kernel-level visibility across Kubernetes and Linux.",
 ];
 
 export default function NativePlatform() {
@@ -280,7 +280,7 @@ export default function NativePlatform() {
                   <span>ILLUSTRATED CAPABILITY</span>
                   <span>
                     {index === 3
-                      ? "Discover â†’ Classify â†’ Investigate"
+                      ? "Discover → Classify → Investigate"
                       : "Detection with the context to act"}
                   </span>
                 </div>

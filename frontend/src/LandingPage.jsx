@@ -57,6 +57,7 @@ const disclosures = [
 const LOGIN_URL = "https://platform.htsone.ai/login";
 const SIGNUP_URL = "https://platform.htsone.ai/signup";
 const CONTACT_SALES_URL = "https://platform.htsone.ai/contact-sales";
+const DOCS_URL = "https://docs.htsone.ai";
 // One-click sign-in through GitHub. kc_idp_hint is Keycloak's standard way to
 // deep-link past its own login screen straight to the provider. Serves RETURNING
 // users — new users go through /signup, which offers all providers.
@@ -139,6 +140,14 @@ const LandingPage = () => {
               <a href="#research" className="nav-link">
                 Research
               </a>
+              <a
+                href={DOCS_URL}
+                className="nav-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Docs
+              </a>
             </nav>
 
             <div className="header-actions">
@@ -196,6 +205,14 @@ const LandingPage = () => {
               <a href="#research" className="mobile-nav-link">
                 Research
               </a>
+              <a
+                href={DOCS_URL}
+                className="mobile-nav-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Docs
+              </a>
               <a href={LOGIN_URL} className="mobile-nav-link">
                 Sign in
               </a>
@@ -218,9 +235,10 @@ const LandingPage = () => {
                 <span>your data at risk.</span>
               </h1>
               <p className="hero-description">
-                Security for your applications, cloud, AI, data, APIs, and developer
-                endpoints. Stop malicious packages on supported install paths,
-                uncover exposure, and move forward with evidence.
+                Unified security for your applications, cloud, AI, data,
+                runtime workloads, mobile apps, and developer endpoints. Stop
+                malicious packages before they install, uncover exposure paths,
+                and ship fixes with evidence.
               </p>
               <div className="hero-actions">
                 <Button size="lg" className="hero-primary-btn" asChild>
@@ -263,11 +281,11 @@ const LandingPage = () => {
                     <span>
                       {
                         [
-                          "Repositories & pull requests",
-                          "Repositories & pull requests",
-                          "Development integration",
-                          "Issue tracking",
-                          "EventBridge events",
+                          "GitHub App & OAuth · PR gates",
+                          "Cloud & Self-Managed · PAT & OAuth",
+                          "Azure DevOps Cloud & Server",
+                          "Jira, Slack, Teams, PagerDuty & Splunk",
+                          "AWS, Azure, GCP & Oracle Cloud",
                         ][index]
                       }
                     </span>
@@ -289,13 +307,16 @@ const LandingPage = () => {
               </p>
               <ul className="integration-benefits">
                 <li>
-                  <CheckCircle size={17} /> Native GitHub and GitLab integration
+                  <CheckCircle size={17} /> Native GitHub, GitLab (Cloud &amp;
+                  Self-Managed) and Azure DevOps integration
                 </li>
                 <li>
-                  <CheckCircle size={17} /> Security gates in your pull requests
+                  <CheckCircle size={17} /> Diff-aware PR security gates with{" "}
+                  <code>/efy exception</code> review workflows
                 </li>
                 <li>
-                  <CheckCircle size={17} /> Jira ticketing and AWS EventBridge
+                  <CheckCircle size={17} /> Alerts &amp; ticketing via Slack,
+                  Microsoft Teams, Jira, PagerDuty and Splunk
                 </li>
               </ul>
               <Button className="hero-secondary-btn" asChild>
@@ -458,8 +479,9 @@ const LandingPage = () => {
             <div className="cta-content">
               <h2 className="cta-title">Find the risk. Know your next move.</h2>
               <p className="cta-description">
-                Uncover risks across your applications, cloud, AI, data, APIs, and developer endpoints.
-                Investigate with context and take action with HTSOne.
+                Uncover risks across your applications, cloud, AI, data,
+                runtime workloads, and developer endpoints. Investigate with
+                context and take action with HTSOne.
               </p>
               <form onSubmit={handleSignupRequest} className="cta-form">
                 <input
@@ -516,6 +538,11 @@ const LandingPage = () => {
                 </li>
                 <li>
                   <a href="#research">Research</a>
+                </li>
+                <li>
+                  <a href={DOCS_URL} target="_blank" rel="noopener noreferrer">
+                    Documentation
+                  </a>
                 </li>
               </ul>
             </div>
